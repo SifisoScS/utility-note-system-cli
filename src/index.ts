@@ -1,4 +1,17 @@
-// CLI Utility: note-system-cli
-const args = process.argv.slice(2);
+import yargs from "yargs";
+import { hideBin } from "yargs/helpers";
 
-console.log("note-system-cli running with args:", args);
+export function start() {
+  yargs(hideBin(process.argv))
+    .command("status", "Show system status", {}, () => {
+      console.log("✅ System OK");
+    })
+    .command("version", "Show version", {}, () => {
+      console.log("v1.0.0");
+    })
+    .demandCommand(1, "⚠️  Specify a command. Run --help for options.")
+    .help()
+    .parse();
+}
+
+start();
